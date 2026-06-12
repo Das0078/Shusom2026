@@ -1,0 +1,66 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-loader-bg);
+  transition: opacity 0.5s ease-out;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.loaderContent {
+  display: flex;
+  width: min(80vw, 28rem);
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.message {
+  min-height: 3.25rem;
+  margin: 0;
+  color: var(--color-loader-bar-fill);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  text-align: center;
+  animation: messageFade 0.45s ease-out;
+}
+
+.progressBarContainer {
+  width: 100%;
+  background-color: var(--color-loader-bar-bg);
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  background-color: var(--color-loader-bar-fill);
+}
+
+@keyframes messageFade {
+  from {
+    opacity: 0;
+    transform: translateY(0.3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
